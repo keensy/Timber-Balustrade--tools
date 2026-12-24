@@ -108,12 +108,13 @@ The settings are:
 | Printed jigs (straight, stair bottom post, stair top post) | 2 straight for each level bay, plus 1 of each stair jig |
 | 8g × 30 mm countersunk timber screws, to hold the jig on the post | 2 per jig |
 | Strong rubber band, about 100 mm long laid flat | 1 per jig |
-| 5 mm long-series drill bit, 130 mm or longer | 1 |
+| 5 mm extra-long drill bit, 160 mm or longer | 1 |
+| Safety glasses | 1 pair |
 | Masking tape, to mark drilling depth on the bit | — |
 | 14g × 100 mm Type 17 batten screws, to fix the rail | 2 per rail end |
 | 3 mm drill bit, for pilot holes for the jig screws | 1 |
 
-From the mouth of a guide to the post face is about 51 mm, so a normal-length 5 mm bit won't reach. Wrap tape around the bit 101 mm from its tip to mark the drilling depth.
+From the mouth of a guide to the post face is about 51 mm, and the pilot hole goes about 50 mm into the post, so the bit needs about 101 mm showing past the chuck. A normal 5 mm bit is far too short, and a 130 mm long-series bit leaves the chuck almost touching the guide once it's gripped. Use one of 160 mm or more, and wrap tape around it 101 mm from its tip to mark the depth. Long, thin bits can snap, so let the bit cut and don't force it.
 
 ## How to use it
 
@@ -122,7 +123,7 @@ From the mouth of a guide to the post face is about 51 mm, so a normal-length 5 
 3. **Fit the jig at the other end** of the run the same way.
 4. **Drop in the rail** and stretch a rubber band over it between the two hooks.
 5. **Stairs:** put the bottom-post jig on the lower post and the top-post jig on the upper one. Cut the rail ends at the stair pitch and band the rail in.
-6. **Drill the pilot holes** through whichever guides you can reach, down to the tape mark.
+6. **Put on safety glasses and drill the pilot holes** through whichever guides you can reach, stopping at the tape mark. If you steady the rail or the jig, keep that hand on the far side of the cradle from the guide you're using, never over the guide's mouth, where the spinning chuck comes in.
 7. **Screw the rail.** Work one end at a time: remove the jig and drive 14g batten screws into the pilot holes. The holes line the rail back up.
 8. **Reuse the jigs** on the next bay.
 
@@ -140,5 +141,6 @@ From the mouth of a guide to the post face is about 51 mm, so a normal-length 5 
 
 - **This is a setting-out and drilling jig, not a fixing.** Fix the rail to the posts properly, and don't leave the printed jigs as what holds a balustrade rail.
 - Balustrades guard against falls. Follow your local building code, and **have someone qualified check the balustrade and its fixings before it's used.**
+- Wear safety glasses when drilling, and keep hands away from the mouth of the drill guide you're using.
 - Drill pilot holes for every screw so the hardwood doesn't split.
 - These designs have not been strength tested. Print one and test-fit it on an offcut of your rail before you make a full set.

@@ -70,11 +70,11 @@ The editable file and the STEP files have a downhill arrow instead of the words.
 
 1. **Mark each paling's position** along the rail. On stairs, distances along the rail are longer than level ones: divide the level spacing by the cosine of the stair angle. A 168 mm level spacing is about 205 mm along a rail at 35°.
 2. **Set the guide on the flat**, hard against the lip and on your mark. It's as long as the paling's foot, so its ends show where the paling will stand. On stairs, point DOWN HILL down the slope.
-3. **Clamp the rail**, hold the guide down firmly with your hand clear of the holes and of the underside, and drill both holes through the rail.
+3. **Clamp the rail and put on eye protection.** Hold the guide by its sides, low down, never on top: the spinning chuck comes down over the top. Mark the depth with tape on the bit and stop well before the chuck reaches the guide. Drill both holes, with nothing under the rail that the bit could hit.
 4. **Turn to the underside.** Open out the holes in the rail to clear your screws and countersink them, so each screw pulls the paling up tight.
 5. **Stand the paling against the lip**, drill pilot holes up into its end, and drive the screws from underneath. Hardwood splits easily without pilot holes.
 
-A normal-length 4 mm bit is too short to go through the guide and a 42 mm rail in one pass. Use a long-series bit, or start the holes in the guide and finish them without it.
+A normal-length 4 mm bit is too short to go through the guide and a 42 mm rail in one pass. Use an extra-long one of about 175 mm. It also keeps the chuck about 35 mm or more above the guide at these angles, and long bits can snap, so let it cut without forcing it.
 
 ## Before you rely on it
 
