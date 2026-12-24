@@ -1,0 +1,162 @@
+partdown 2
+part "Rail cradle" {
+  material "PETG"
+  color "#ff6a13"
+  // why: prints flat on the back plate; the drill guides are buttressed down to the plate so they print without support
+  made by print(walls: 3, infill: 30, supports: false)
+  or made by print, material "ASA"
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the person asked for one file they can tune to their exact stair angle
+  param pitch: angle = 0 in -45..45 "Stair pitch (0 = straight, + rail rises away from post, - falls away)"
+  // why: the person's rail is a 66 x 42 mm hardwood bottom rail (rebated top), laid flat; params so others can reuse the jig for other rails
+  param rail_w: length = 66 in 40..120 "Bottom rail width"
+  param rail_h: length = 42 in 20..90 "Bottom rail height"
+  param fit: length = 0.5 in 0..2 "Clearance each side of the rail"
+  param plate_w: length = 100 in 70..150 "Post width"
+  param screw_d: length = 5 in 3.5..6.5 "Jig screw hole (8g / 10g timber screw)"
+  // why: the person fixes the rail with skew batten screws, and wants several ways in (underneath and both sides) in case one is blocked
+  param pilot_d: length = 5 in 3..8 "Pilot drill bit for the batten screws"
+  param guide_angle: angle = 35 in 20..50 "Drill guide angle from the rail's length"
+  param guide_from_post: length = 25 in 15..45 "Pilot hole entry, measured from the rail end"
+  param guide_len: length = 20 in 12..35 "Drill guide length"
+  param wall_t: length = 4 in 3..8 "Side wall thickness"
+  param floor_t: length = 5 in 3..10 "Floor thickness"
+  param wall_h: length = 30 in 15..60 "Side wall height"
+  // why: long enough that the band hooks sit clear of the drill guides
+  param reach: length = 80 in 60..140 "Cradle length along the rail (grows to clear the guides)"
+  param plate_t: length = 6 in 4..10 "Back plate thickness"
+
+  let half_in = rail_w / 2 + fit
+  let half_out = half_in + wall_t
+  let t = tan(pitch)
+  let c = cos(pitch)
+  let sp = sin(pitch)
+  // vertical sizes of the tilted floor and walls
+  let f = floor_t / c
+  let wh = wall_h / c
+
+  // Drill guide sizes, worked in the rail's own frame (s along the rail from the post, h up from the rail's underside)
+  let sa = sin(guide_angle)
+  let ca = cos(guide_angle)
+  let gw = (pilot_d + 8) / 2
+  let gt = 7
+  let gl = guide_len
+  // why: guide sits mid-height on the rail, but never above the side walls
+  let gh = min(rail_h / 2, wall_h - gt - 1)
+  // why: a stair rail's end is cut plumb, so entry points are measured from that cut end; the screws then land the same distance in at any pitch
+  let gs = guide_from_post + gh * t
+  let gs_u = guide_from_post * (1 + t * sa / ca)
+  // why: the cradle grows if needed so the band hooks always sit beyond the drill guides
+  let s_far = max(gs, gs_u) + gl * ca + gw * sa + 3
+  let reach_e = max(reach, s_far + 35)
+
+  // far end of the cradle, measured from the post face
+  let ye = -reach_e * c
+  let ze = reach_e * sin(pitch)
+  // lowest point of the floor, so the screw holes always sit below it
+  let low = min(-f, ze - f)
+  let hole_z = low - 10
+  let plate_bot = hole_z - 10
+  let plate_top = wh
+
+  // Cradle block, tilted to the stair pitch; the rail space is cut out of it later
+  sketch cradle_side on yz {
+    outline = polygon([[0, -f], [ye, ze - f], [ye, ze + wh], [0, wh]])
+  }
+  cradle = extrude(cradle_side, 2 * half_out, both: true)
+
+  // Side guides: drilled from the side of the rail, through its end into the post.
+  // Sketch x is across the rail, sketch y runs along the rail toward the post (y = 0 at the post face).
+  frame side_frame = place(origin: [0, gh * sp, gh * c], z: [0, sp, c], x: [1, 0, 0])
+  let ex = rail_w / 2
+  let ey = -gs
+  let ox = ex + gl * sa
+  let oy = ey - gl * ca
+  // buttress runs back past the post face whatever the pitch, then is trimmed flush
+  let s_lo = gh * t - gt * abs(t) - 1
+  let t5 = (half_in + 0.5 - ex + gw * ca) / sa
+  sketch side_plan on side_frame {
+    buttress = polygon([[half_in + 0.5, -s_lo], [half_out + 2, -s_lo], [ox + gw * ca, oy + gw * sa], [ox - gw * ca, oy - gw * sa], [half_in + 0.5, ey - t5 * ca - gw * sa]])
+  }
+  side_guide = extrude(side_plan, 2 * gt, both: true)
+  left_side_guide = mirror(side_guide, across: yz)
+
+  // Underneath guide: drilled up through the floor, into the rail's underside and out its end into the post
+  let us_o = gs_u + gl * ca
+  let uh_o = -gl * sa
+  let uh_bot = uh_o - gw * ca
+  let us_lo = min(uh_bot * t, -t) - 1
+  let uk = (gw * ca + 1) / sa
+  let under_pts = [[us_lo, -1], [us_lo, uh_bot], [us_o - gw * sa, uh_o - gw * ca], [us_o + gw * sa, uh_o + gw * ca], [gs_u + uk * ca + gw * sa, -1]]
+  sketch under_side on yz {
+    buttress = polygon([[-under_pts[0][0] * c + under_pts[0][1] * sp, under_pts[0][0] * sp + under_pts[0][1] * c], [-under_pts[1][0] * c + under_pts[1][1] * sp, under_pts[1][0] * sp + under_pts[1][1] * c], [-under_pts[2][0] * c + under_pts[2][1] * sp, under_pts[2][0] * sp + under_pts[2][1] * c], [-under_pts[3][0] * c + under_pts[3][1] * sp, under_pts[3][0] * sp + under_pts[3][1] * c], [-under_pts[4][0] * c + under_pts[4][1] * sp, under_pts[4][0] * sp + under_pts[4][1] * c]])
+  }
+  under_guide = extrude(under_side, 2 * gt, both: true)
+
+  // why: keeps everything on the front of the post face, so the plate sits flat
+  sketch behind_post on yz {
+    zone = rect(100, 600, center: [50, 0])
+  }
+  post_side = cut(behind_post)
+
+  // Back plate: sits flat on the post face (y = 0), rail base level at z = 0
+  sketch plate_plan on xz {
+    body = rect(plate_w, plate_top - plate_bot, center: [0, (plate_top + plate_bot) / 2], corner: 3)
+    // why: V-notches on both edges and the bottom line up with pencil marks on the post (rail base height and centre line)
+    side_notch = polygon([[plate_w / 2 + 1, 3.5], [plate_w / 2 - 4, 0], [plate_w / 2 + 1, -3.5]])
+    centre_notch = polygon([[-3.5, plate_bot - 1], [0, plate_bot + 4], [3.5, plate_bot - 1]])
+    outline = body - side_notch - mirror(side_notch, across: y) - centre_notch
+  }
+  plate = extrude(plate_plan, plate_t)
+
+  // Rail space: also notches the plate so the rail end butts straight onto the post
+  sketch rail_side on yz {
+    space = polygon([[1, -t], [ye - 5, -(ye - 5) * t], [ye - 5, -(ye - 5) * t + 150], [1, -t + 150]])
+  }
+  rail_space = cut(rail_side, depth: 2 * half_in, both: true)
+
+  // why: printed holes shrink a little, so each guide is 0.3 over the drill bit
+  let hd = pilot_d + 0.3
+  // Side pilot holes: from outside the guide, through the wall, aimed through the rail end into the post
+  let ax = ox + 3 * sa
+  let ay = oy - 3 * ca
+  let bx = ex - 8 * sa
+  let by = ey + 8 * ca
+  side_hole = cut(along: [[ax, gh * sp + ay * c, gh * c - ay * sp], [bx, gh * sp + by * c, gh * c - by * sp]], d: hd)
+  left_side_hole = mirror(side_hole, across: yz)
+  // Underneath pilot hole: up through the floor, through the rail end into the post
+  let ua_s = us_o + 3 * ca
+  let ua_h = uh_o - 3 * sa
+  let ub_s = gs_u - 8 * ca
+  let ub_h = 8 * sa
+  under_hole = cut(along: [[0, -ua_s * c + ua_h * sp, ua_s * sp + ua_h * c], [0, -ub_s * c + ub_h * sp, ub_s * sp + ub_h * c]], d: hd)
+
+  // Band hooks: a down-turned arm on each wall; the band runs under the arm, over the rail
+  let hs0 = reach_e - 30
+  let hs1 = reach_e - 5
+  let hy0 = -hs0 * c
+  let hy1 = -hs1 * c
+  sketch hook_side on yz(half_out - 1) {
+    block = polygon([[hy0, -hy0 * t + 1], [hy1, -hy1 * t + 1], [hy1, -hy1 * t + 10], [hy0, -hy0 * t + 10]])
+  }
+  hook = extrude(hook_side, 11)
+  sketch channel_side on yz(half_out + 7) {
+    gap = polygon([[hy0 + 1, -(hy0 + 1) * t - 1], [hy1 - 1, -(hy1 - 1) * t - 1], [hy1 - 1, -(hy1 - 1) * t + 5.5], [hy0 + 1, -(hy0 + 1) * t + 5.5]])
+  }
+  band_channel = cut(channel_side, depth: 7)
+  // why: 45 deg lead-in so the hook prints without support with the plate on the bed
+  sketch hook_lead_plan on xy {
+    lead = polygon([[half_out, hy0 + 1], [half_out + 13, hy0 + 1], [half_out + 13, hy0 - 12]])
+  }
+  hook_lead = cut(hook_lead_plan)
+  left_hook = mirror(hook + band_channel + hook_lead, across: yz)
+
+  // Countersunk screw holes into the post, out toward the plate edges so a driver clears the underneath guide
+  let sx = plate_w / 2 - 14
+  screws = hole(plate.end, at: [[-sx, hole_z], [sx, hole_z]], d: screw_d, countersink_d: 10)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Prints with the back plate (the side against the post) on the bed
+  frame print_bed = place(plate.start, at: [0, 0])
+}

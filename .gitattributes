@@ -1,0 +1,8 @@
+*.stl  binary
+*.3mf  binary
+*.png  binary
+*.jpg  binary
+*.step text eol=lf
+*.asm  text eol=lf
+*.part text eol=lf
+*.md   text eol=lf

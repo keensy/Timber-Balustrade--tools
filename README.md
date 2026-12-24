@@ -1,0 +1,32 @@
+# Timber balustrade tools
+
+Free, 3D printable tools for building timber balustrades, on level decks and on stairs. Change the sizes and angles to suit your own timber, then print.
+
+![A drill guide on a stair rail, with the drill bit running plumb](drill-guide/images/hero-stairs.jpg)
+
+*Computer renders of the 3D models, not photos.*
+
+| Tool | What it does |
+|---|---|
+| **[Paling drill guide](drill-guide/)** | One piece of plastic with two holes. Sits on the bottom rail against the lip, so the screw holes land in the middle of each paling. A level one, and angled ones for stairs. |
+| **[Post cradle](post-cradle/)** | Screws to the post and holds the bottom rail at the right height and angle while you drill and fix it. |
+
+![The level, 30, 35 and 40 degree guides](drill-guide/images/full-set.jpg)
+
+## Before you print
+
+1. **Measure your own timber.** Dressed sizes vary between suppliers and batches. The defaults suit a 66 x 42 mm rebated bottom rail and 70 x 19 mm palings.
+2. **Print one piece and test it on an offcut** before you print a set.
+3. **Check your local building code** for the largest gap allowed between palings, and for how palings and rails must be fixed.
+
+## Status
+
+These designs have been checked on the computer model only. Nobody has printed or used them yet. If you do, please open an issue and say how it went, with your timber sizes and stair angle.
+
+## Safety
+
+These are tools for drilling and holding timber while you build. They aren't structural and must not stay in a finished balustrade as a fixing. Clamp the work, wear eye protection, and keep your hands clear of where the bit comes out. Balustrades stop people falling, so have someone qualified check the finished job. The designs are shared as they are, with no warranty.
+
+## Licence
+
+[Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Use them, change them, share them or sell what you make. Just give credit.
