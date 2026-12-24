@@ -14,13 +14,30 @@ Screw a cradle to the post at each end of a run, drop the rail in, and clip it d
 
 ## Three jigs, one adjustable design
 
-| Jig | Use it on | Print file |
-|---|---|---|
-| **Straight** | Every post along a level run | `stl/straight.stl` |
-| **Stair: bottom post** | The lower post of a stair run. The rail rises away from the post. | `stl/stair_low.stl` |
-| **Stair: top post** | The upper post of a stair run. The rail falls away from the post. | `stl/stair_high.stl` |
+| Jig | Use it on | STL | STEP |
+|---|---|---|---|
+| **Straight** | Every post along a level run | [straight.stl](stl/straight.stl) | [straight.step](step/straight.step) |
+| **Stair: bottom post** | The lower post of a stair run. The rail rises away from the post. | [stair_low.stl](stl/stair_low.stl) | [stair_low.step](step/stair_low.step) |
+| **Stair: top post** | The upper post of a stair run. The rail falls away from the post. | [stair_high.stl](stl/stair_high.stl) | [stair_high.step](step/stair_high.step) |
 
-All three come from one adjustable source file, so changing a value such as the stair pitch updates both stair jigs.
+**All three, ready to slice:** [bottom-rail-jigs.3mf](3mf/bottom-rail-jigs.3mf), with the print settings below already applied.
+
+All three come from one adjustable source file, so changing a value such as the stair pitch updates both stair jigs. The ready-made files use the defaults: a 100 mm post, a 66 × 42 mm rail and a 37° stair.
+
+### Downloading
+
+- **One file:** click its link above, then click the **Download raw file** button (the down arrow) at the top right of the file view.
+- **Everything:** on the repository's front page, click **Code**, then **Download ZIP**.
+
+### What's in this folder
+
+| Folder | Contents |
+|---|---|
+| `stl/` | One print-ready STL per jig, laid flat for the bed |
+| `3mf/` | All three on one plate, with walls, infill and supports set |
+| `step/` | Solid models, for editing in FreeCAD, Fusion, Onshape or SolidWorks |
+| `source/` | The adjustable source, as plain text |
+| `images/` | Renders of the 3D model, used on this page |
 
 ## Features
 
@@ -34,11 +51,24 @@ All three come from one adjustable source file, so changing a value such as the 
 
 ## Adjust it for your job
 
-The jigs are adjustable. The source is in `source/`: `main.asm` holds the settings most people change, and `rail_cradle.part` holds the finer detail. Both are plain text, and each setting is a `param` line with its default and allowed range. To make a custom size:
+Every size that changes from job to job is a setting. The source is in [`source/`](source/):
 
-1. Open `source/main.asm` in any text editor and change the default after the `=` on the lines you need, for example `param stair_pitch: angle = 32 in 15..45`.
-2. Rebuild the STL files from both `source/` files. They're written in Partdown, the text CAD format used by Claude's 3D Builds: ask Claude to build them there with your new values.
-3. If you only need a different stair angle and don't want to rebuild, open the STEP files from `step/` in any CAD program (FreeCAD, Fusion, Onshape) and adjust them there.
+- [`main.asm`](source/main.asm) holds the settings most people change. All three jigs follow it.
+- [`rail_cradle.part`](source/rail_cradle.part) holds the finer detail, such as wall thickness and guide length.
+
+Both are plain text. Each setting is one `param` line with its default and allowed range, for example:
+
+```
+param stair_pitch: angle = 37 in 15..45 "Stair pitch"
+```
+
+**To make your own size:**
+
+1. Measure your post, your rail and your stair angle. Dressed timber sizes vary between suppliers and batches.
+2. Change the number after the `=` on the lines you need, keeping it inside the range. For example, `angle = 32` for a 32° stair.
+3. Rebuild the print files. The source is written in Partdown, a text-based CAD format used by Claude's 3D Builds: upload both `source/` files there and ask for STL files with your new values.
+
+If you'd rather use your usual CAD program, import the STEP files from [`step/`](step/) and edit them there. STEP files hold the finished shape, not the settings, so changes are made by hand.
 
 The settings are:
 
@@ -67,7 +97,7 @@ The settings are:
 | Walls | 3 |
 | Infill | 30% |
 | Supports | None |
-| Filament | About 156 g for all three jigs |
+| Filament | About 231 g for all three jigs |
 
 `3mf/bottom-rail-jigs.3mf` is laid out for a 256 mm bed (Bambu Lab A1, P1 or X1) with these settings already applied. STEP files are in `step/` if you want to edit the jigs in another CAD program.
 
@@ -77,7 +107,7 @@ The settings are:
 |---|---|
 | Printed jigs (straight, stair bottom post, stair top post) | 2 straight for each level bay, plus 1 of each stair jig |
 | 8g × 30 mm countersunk timber screws, to hold the jig on the post | 2 per jig |
-| Strong rubber band, about 95 mm long laid flat | 1 per jig |
+| Strong rubber band, about 100 mm long laid flat | 1 per jig |
 | 5 mm long-series drill bit, 130 mm or longer | 1 |
 | Masking tape, to mark drilling depth on the bit | — |
 | 14g × 100 mm Type 17 batten screws, to fix the rail | 2 per rail end |
@@ -96,7 +126,7 @@ From the mouth of a guide to the post face is about 51 mm, so a normal-length 5 
 7. **Screw the rail.** Work one end at a time: remove the jig and drive 14g batten screws into the pilot holes. The holes line the rail back up.
 8. **Reuse the jigs** on the next bay.
 
-**Rebated rails:** the side guides enter the rail at mid-height. On a rail with a rebated top, check there's at least about 25 mm of solid timber at the side you drill from. If there isn't, use the underneath guide, or lower the guide height in `rail_cradle.part`.
+**Rebated rails:** the side guides enter the rail at mid-height. On a rail with a rebated top, check there's at least about 25 mm of solid timber at the side you drill from. If there isn't, use the underneath guide. To move the side guides lower, edit the `let gh =` line in `rail_cradle.part`, which sets their height above the rail's underside.
 
 ## More views
 

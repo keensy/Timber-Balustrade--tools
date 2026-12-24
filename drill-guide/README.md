@@ -19,6 +19,8 @@ One solid piece of plastic with two holes. Sit it on the bottom rail against the
 
 ## Print files
 
+> **Coming soon:** the STL, 3MF, STEP and source files for this guide are being added to this folder. Until then, the pictures and instructions show how it works.
+
 | Guide | Use it on |
 |---|---|
 | Level (0°) | Level rails |

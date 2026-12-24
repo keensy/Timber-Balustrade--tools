@@ -13,6 +13,18 @@ Free, 3D printable tools for building timber balustrades, on level decks and on 
 
 ![The level, 30, 35 and 40 degree guides](drill-guide/images/full-set.jpg)
 
+## Download
+
+- **Everything:** click the green **Code** button at the top of this page, then **Download ZIP**.
+- **One file:** open the tool's folder, click the file, then click **Download raw file** (the down arrow) at the top right.
+
+Each tool's folder has its own page with print files, the settings you can change, print settings, a shopping list and step-by-step instructions.
+
+| Folder | What's inside |
+|---|---|
+| [`drill-guide/`](drill-guide/) | Paling drill guide: instructions and pictures. The print files are being added. |
+| [`post-cradle/`](post-cradle/) | Post cradle: STL, 3MF and STEP print files, adjustable source, pictures and instructions |
+
 ## Before you print
 
 1. **Measure your own timber.** Dressed sizes vary between suppliers and batches. The defaults suit a 66 x 42 mm rebated bottom rail and 70 x 19 mm palings.
