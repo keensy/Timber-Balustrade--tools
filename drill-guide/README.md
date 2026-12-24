@@ -10,7 +10,7 @@ One solid piece of plastic with two holes. Sit it on the bottom rail against the
 
 - **No moving parts.** No bolts, springs or glue. Print it and use it.
 - **Centred by the rail itself.** The foot of the guide is as wide as your paling is thick. Push it against the lip and it stands exactly where the paling will.
-- **One for level, one for each stair angle.** On the stair guides the holes run plumb, in line with the paling. Any angle from 0 to 45° comes from the same file.
+- **One for level, one for each stair angle.** On the stair guides the holes run plumb, in line with the paling. Any angle from 0 to 45° comes from the same editable file.
 - **Fits a lip on either side.** Both sides are the same shape.
 - **Hard to put on backwards.** The angle is cut into the top and DOWN HILL is on both sides.
 - **Prints without supports**, standing on its foot.
@@ -19,30 +19,48 @@ One solid piece of plastic with two holes. Sit it on the bottom rail against the
 
 ## Print files
 
-> **Coming soon:** the STL, 3MF, STEP and source files for this guide are being added to this folder. Until then, the pictures and instructions show how it works.
+| Guide | Use it on | STL | STEP |
+|---|---|---|---|
+| Level (0°) | Level rails | [STL](stl/drill-guide-level.stl) | [STEP](step/drill-guide-level.step) |
+| 30° | Stair rails at 30° | [STL](stl/drill-guide-30deg.stl) | [STEP](step/drill-guide-30deg.step) |
+| 35° | Stair rails at 35° | [STL](stl/drill-guide-35deg.stl) | [STEP](step/drill-guide-35deg.step) |
+| 40° | Stair rails at 40° | [STL](stl/drill-guide-40deg.stl) | [STEP](step/drill-guide-40deg.step) |
 
-| Guide | Use it on |
+[`3mf/drill-guides-all.3mf`](3mf/drill-guides-all.3mf) has all four, laid out for a 256 mm bed with the print settings included. Measure your stair angle before you choose. For any other angle, use the editable file below.
+
+## Print settings
+
+| Setting | Value |
 |---|---|
-| Level (0°) | Level rails |
-| 30°, 35°, 40° | Stair rails at those angles |
-
-Measure your stair angle before you choose. For any other angle, change the setting below and export your own.
+| Material | PETG |
+| Orientation | Standing on its foot, holes upright, as the files are laid out |
+| Walls | 6 |
+| Infill | 40% |
+| Supports | None |
+| Filament | About 243 g for all four |
 
 ![The level, 30, 35 and 40 degree guides](images/full-set.jpg)
 
 ## Make it fit your timber
 
-The defaults suit a 70 x 19 mm paling on a rebated bottom rail. Measure yours, then change these in `source/main.asm`:
+The defaults suit a 70 x 19 mm paling on a rebated bottom rail. Measure yours, then open [`editable/drill-guide.FCStd`](editable/drill-guide.FCStd) in [FreeCAD](https://www.freecad.org/), which is free:
 
-| Setting | Default | Range | What to measure |
+1. Double-click **Sizes** in the list on the left.
+2. Change the numbers in column B.
+3. Press **Ctrl+Shift+R** to rebuild the guide.
+4. Click **Print me** in the list, then use **File > Export** to save an STL, 3MF or STEP file.
+
+| Size | Default | Range | What to measure |
 |---|---|---|---|
-| Stair angle | 30, 35 and 40° | 1 to 45° | The slope of the rail from level |
+| Stair angle | 35° | 0 to 45° | The slope of the rail from level |
 | Paling thickness | 19 mm | 15 to 70 mm | Across the rail |
 | Paling width | 70 mm | 18 to 140 mm | Along the rail |
 | Lip height | 7 mm | 1 to 15 mm | From the flat up to the top of the lip |
 | Distance between the holes | 24 mm | 20 to 60 mm | |
 | Drill bit | 4 mm | 2 to 8 mm | The printed hole is 0.3 mm larger |
-| Steel bushes | Off | On or off | For a lot of holes: leaves room for push-in steel drill bushes, which wear more slowly than plastic |
+| Rise of the curved top | 10 mm | 4 to 16 mm | |
+
+The editable file and the STEP files have a downhill arrow instead of the words.
 
 **No lip on your rail?** Draw a pencil line down the middle of where the palings go, and line it up with the groove in each end of the guide.
 

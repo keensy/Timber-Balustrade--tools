@@ -22,8 +22,12 @@ Each tool's folder has its own page with print files, the settings you can chang
 
 | Folder | What's inside |
 |---|---|
-| [`drill-guide/`](drill-guide/) | Paling drill guide: instructions and pictures. The print files are being added. |
+| [`drill-guide/`](drill-guide/) | Paling drill guide: STL, 3MF and STEP print files, an editable FreeCAD file, pictures and instructions |
 | [`post-cradle/`](post-cradle/) | Post cradle: STL, 3MF and STEP print files, adjustable source, pictures and instructions |
+
+## Change the sizes and angles
+
+The drill guide comes with an editable [FreeCAD](https://www.freecad.org/) file. Type your own timber sizes and stair angle into a table, and the part rebuilds itself. FreeCAD is free, and the tool's page has the steps. The post cradle's page explains how to adjust that one.
 
 ## Before you print
 
